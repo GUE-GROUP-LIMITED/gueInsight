@@ -9,6 +9,7 @@ import csv
 import os
 import re
 import time
+import requests
 from flask import Blueprint, render_template, request, redirect, url_for, flash, current_app, jsonify, Response, stream_with_context
 from flask_login import login_required, current_user
 import datetime
@@ -19,7 +20,6 @@ from app.models import (
     Subscription,
     AnalysisTransaction,
     AnalysisStatus,
-    VcisoUpdate,
     UserActivityEvent,
     db,
 )
@@ -29,6 +29,7 @@ from werkzeug.utils import secure_filename
 from app.config import Config
 from app.utils.utils import OutputHandler, generate_report
 from app import mail
+from app.integrations.cisa_kev import get_public_kev_feed
 
 try:
     from app.integrations.virustotal_integration import check_url as vt_check_url, check_file_hash
@@ -623,13 +624,6 @@ def _build_public_landing_snapshot_payload():
             'created_at': tx.created_at,
         })
 
-    latest_update = (
-        VcisoUpdate.query
-        .filter(VcisoUpdate.is_active.is_(True))
-        .order_by(VcisoUpdate.created_at.desc())
-        .first()
-    )
-
     # Keep public data anonymized: expose aggregate risk and generic alert titles only.
     alert_candidates = [event for event in scored_events if event['level'] in {'High', 'Medium'}]
     alert_candidates = sorted(alert_candidates, key=lambda event: (event['score'], event['created_at']), reverse=True)
@@ -672,9 +666,9 @@ def _build_public_landing_snapshot_payload():
         'updated_at': last_updated.isoformat() if last_updated else now.isoformat(),
         'alerts': alerts,
         'vciso_note': {
-            'author_name': latest_update.author_name if latest_update else 'Gue Cyber vCISO Team',
-            'title': latest_update.title if latest_update else 'Weekly risk posture update',
-            'note': latest_update.note if latest_update else 'Monitor high-confidence indicators and keep remediation actions current in the Compliance workspace.',
+            'author_name': 'Gue Cyber vCISO Team',
+            'title': 'Weekly risk posture update',
+            'note': 'Monitor high-confidence indicators and keep remediation actions current in the Compliance workspace.',
         },
     }
 
@@ -1322,6 +1316,19 @@ def register_analysis_routes(users_bp):
                 'confidence': normalized.get('confidence'),
             },
         }, 201
+
+    @users_bp.route('/api/public/cisa-kev', methods=['GET'])
+    def api_public_cisa_kev():
+        try:
+            response = jsonify(get_public_kev_feed())
+            response.headers['Cache-Control'] = 'public, max-age=300'
+        except (requests.RequestException, ValueError) as exc:
+            current_app.logger.warning('Unable to load public CISA catalog: %s', exc)
+            response = jsonify({'error': 'Public threat feed is temporarily unavailable.'})
+            response.status_code = 503
+            response.headers['Cache-Control'] = 'no-store'
+        response.headers['Access-Control-Allow-Origin'] = '*'
+        return response
 
     @users_bp.route('/api/public/landing-snapshot', methods=['GET'])
     def api_public_landing_snapshot():

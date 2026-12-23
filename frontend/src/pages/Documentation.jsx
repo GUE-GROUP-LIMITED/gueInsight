@@ -62,8 +62,14 @@ const DOC_OVERVIEW_CARDS = [
 const DOC_API_ENDPOINTS = [
   {
     method: 'GET',
+    path: '/api/public/cisa-kev',
+    detail: 'Recent entries from the public CISA Known Exploited Vulnerabilities catalog; no customer activity is included.',
+    exampleResponse: '{\n  "source": "CISA Known Exploited Vulnerabilities Catalog",\n  "updated_at": "2026-12-23T12:00:00Z",\n  "entries": []\n}',
+  },
+  {
+    method: 'GET',
     path: '/api/public/landing-snapshot',
-    detail: 'Telemetry metrics and public security status used on the global platform monitor.',
+    detail: 'Aggregate analysis activity and generic public security guidance; customer vCISO notes are not exposed.',
     exampleResponse: '{\n  "status": "healthy",\n  "active_nodes": 18,\n  "threats_mitigated": 14209\n}',
   },
   {

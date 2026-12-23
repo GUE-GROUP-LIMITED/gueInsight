@@ -8,9 +8,13 @@ from werkzeug.security import generate_password_hash
 import json
 import io
 from datetime import datetime, timedelta
+from unittest.mock import Mock
+
+import requests
 
 from app import create_app, db
 from app.config import Config
+from app.integrations import cisa_kev
 from app.models import (
     User,
     UserRole,
@@ -119,8 +123,8 @@ def test_public_landing_snapshot_returns_defaults_without_data(client):
     assert body.get('vciso_note', {}).get('author_name')
 
 
-def test_public_landing_snapshot_uses_recent_activity_and_vciso(app, client):
-    """Public snapshot should reflect recent successful analyses and latest active vCISO note."""
+def test_public_landing_snapshot_excludes_customer_vciso_notes(app, client):
+    """Public snapshot reflects recent analyses without exposing vCISO notes."""
     with app.app_context():
         user = _create_user(email='public-snapshot@example.com')
         now = datetime.utcnow()
@@ -163,8 +167,13 @@ def test_public_landing_snapshot_uses_recent_activity_and_vciso(app, client):
     assert body['active_alerts'] >= 2
     assert len(body['alerts']) >= 1
     assert any(item['severity'] in {'HIGH', 'MED'} for item in body['alerts'])
-    assert body['vciso_note']['author_name'] == 'Security Team'
-    assert body['vciso_note']['note'] == 'Apply urgent patches this week for exposed workloads.'
+    assert body['vciso_note']['author_name'] != 'Security Team'
+    assert 'Apply urgent patches this week for exposed workloads.' not in response.get_data(as_text=True)
+
+    stream = client.get('/api/public/landing-snapshot/stream?interval=5', buffered=False)
+    first_chunk = next(stream.response).decode('utf-8')
+    assert 'Apply urgent patches this week for exposed workloads.' not in first_chunk
+    stream.close()
 
 
 def test_public_landing_snapshot_stream_emits_snapshot_event(client):
@@ -177,6 +186,50 @@ def test_public_landing_snapshot_stream_emits_snapshot_event(client):
     first_chunk = next(response.response).decode('utf-8')
     assert 'event: snapshot' in first_chunk
     assert 'data:' in first_chunk
+
+
+def test_public_cisa_feed_returns_latest_entries_and_caches(client, monkeypatch):
+    cisa_kev._load_catalog.cache_clear()
+    catalog = {
+        'dateReleased': '2026-12-23T12:00:00Z',
+        'vulnerabilities': [
+            {'cveID': 'CVE-2025-1234', 'vulnerabilityName': 'Older issue', 'dateAdded': '2025-01-01'},
+            {'cveID': 'CVE-2026-1234', 'vulnerabilityName': 'Recent issue', 'dateAdded': '2026-12-23'},
+        ],
+    }
+    upstream = Mock()
+    upstream.json.return_value = catalog
+    get = Mock(return_value=upstream)
+    monkeypatch.setattr(cisa_kev.requests, 'get', get)
+
+    response = client.get('/api/public/cisa-kev', headers={'Origin': 'https://www.guecyber.com'})
+    assert response.status_code == 200
+    assert response.headers['Access-Control-Allow-Origin'] == '*'
+    assert [entry['id'] for entry in response.get_json()['entries']] == ['CVE-2026-1234', 'CVE-2025-1234']
+    assert client.get('/api/public/cisa-kev').status_code == 200
+    get.assert_called_once()
+    cisa_kev._load_catalog.cache_clear()
+
+
+@pytest.mark.parametrize('bad_response', [
+    requests.Timeout('upstream timeout'),
+    {'dateReleased': '2026-12-23', 'vulnerabilities': [{'cveID': 'bad'}]},
+])
+def test_public_cisa_feed_reports_upstream_errors(client, monkeypatch, bad_response):
+    cisa_kev._load_catalog.cache_clear()
+    upstream = Mock()
+    if isinstance(bad_response, Exception):
+        upstream.raise_for_status.side_effect = bad_response
+    else:
+        upstream.json.return_value = bad_response
+    monkeypatch.setattr(cisa_kev.requests, 'get', Mock(return_value=upstream))
+
+    response = client.get('/api/public/cisa-kev', headers={'Origin': 'https://www.guecyber.com'})
+    assert response.status_code == 503
+    assert response.headers['Access-Control-Allow-Origin'] == '*'
+    assert response.headers['Cache-Control'] == 'no-store'
+    assert response.get_json()['error']
+    cisa_kev._load_catalog.cache_clear()
 
 
 def test_threat_intel_intake_accepts_indicator_with_context(client):
