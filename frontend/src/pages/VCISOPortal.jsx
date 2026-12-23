@@ -39,7 +39,7 @@ const DEMO_NOTES = [
     title: 'Patch CVE-2025-4421 — Critical .NET Vulnerability',
     body: 'This vulnerability affects your current .NET runtime and allows remote code execution. Patch immediately — this falls within your NIS2 72-hour remediation window. I\'ve added a full remediation checklist below.',
     checklist: ['Download .NET 9.0.6 patch from Microsoft', 'Test in staging environment first', 'Deploy to production during maintenance window', 'Verify patch with vulnerability scanner', 'Document remediation for NIS2 audit trail'],
-    author: 'Gabriel Aloho', role: 'vCISO · Gue Cyber', date: '2026-06-22T09:14:00Z',
+    author: 'Gue Cyber vCISO Team', role: 'vCISO · Gue Cyber', date: '2026-06-22T09:14:00Z',
     due: '2026-06-27', status: 'open',
   },
   {
@@ -47,7 +47,7 @@ const DEMO_NOTES = [
     title: 'Enable MFA on All Admin Accounts',
     body: 'Your M365 tenant audit shows 3 admin accounts without MFA enabled. This is a NIS2 Art. 21(2)(h) requirement and a GDPR Art. 32 technical measure. This should be remediated within 2 weeks.',
     checklist: null,
-    author: 'Gabriel Aloho', role: 'vCISO · Gue Cyber', date: '2026-06-20T14:30:00Z',
+    author: 'Gue Cyber vCISO Team', role: 'vCISO · Gue Cyber', date: '2026-06-20T14:30:00Z',
     due: '2026-07-04', status: 'open',
   },
   {
@@ -55,7 +55,7 @@ const DEMO_NOTES = [
     title: 'Monthly NIS2 Art. 21 Review — June 2026',
     body: 'Your monthly NIS2 posture review. Overall score: 78/100. Two areas need attention this month: incident response plan needs one update (see Compliance tab) and supply chain security documentation is incomplete.',
     checklist: ['Update incident response plan — Section 4.2', 'Request security questionnaires from top 3 suppliers', 'Complete NIS2 Art. 21(2)(d) supply chain section'],
-    author: 'Gabriel Aloho', role: 'vCISO · Gue Cyber', date: '2026-06-18T10:00:00Z',
+    author: 'Gue Cyber vCISO Team', role: 'vCISO · Gue Cyber', date: '2026-06-18T10:00:00Z',
     due: '2026-06-30', status: 'in_progress',
   },
   {
@@ -63,7 +63,7 @@ const DEMO_NOTES = [
     title: 'Q3 2026 Security Roadmap',
     body: 'Based on your current posture and NIS2 obligations, here is my recommended focus for Q3 2026. Priority areas: complete supply chain risk assessment, implement automated vulnerability scanning, and prepare for potential CCN audit.',
     checklist: null,
-    author: 'Gabriel Aloho', role: 'vCISO · Gue Cyber', date: '2026-06-15T08:00:00Z',
+    author: 'Gue Cyber vCISO Team', role: 'vCISO · Gue Cyber', date: '2026-06-15T08:00:00Z',
     due: null, status: 'informational',
   },
 ];
@@ -124,7 +124,7 @@ function NoteCard({ note, onCheckItem }) {
 
       <div className="vp__note-footer">
         <div className="vp__note-author">
-          <div className="vp__author-avatar">GA</div>
+          <div className="vp__author-avatar">GC</div>
           <div>
             <p className="vp__author-name">{note.author}</p>
             <p className="vp__author-role">{note.role}</p>
@@ -166,7 +166,7 @@ export default function VCISOPortal() {
         <div className="vp__locked">
           <div className="vp__locked-icon"><IconShieldCheck size={42} color="#F25C05" /></div>
           <h2>vCISO Portal</h2>
-          <p>The vCISO Portal is available on <strong>Enterprise Elite</strong>. Your assigned virtual CISO — Gabriel Aloho (Gue Cyber) — posts personalised security recommendations, action items, NIS2 remediation checklists, and monthly advisory notes directly to your dashboard.</p>
+          <p>The vCISO Portal is available on <strong>Enterprise Elite</strong>. The Gue Cyber vCISO team posts personalised security recommendations, action items, NIS2 remediation checklists, and monthly advisory notes directly to your dashboard.</p>
           <div className="vp__locked-features">
             {['Personalised security recommendations', 'Action items with priority & deadlines', 'NIS2 remediation checklists', 'Monthly vCISO review summaries', 'Direct Gue Cyber expertise'].map(f => (
               <div key={f} className="vp__locked-feature">✦ {f}</div>
@@ -191,13 +191,13 @@ export default function VCISOPortal() {
         <div>
           <p className="vp__eyebrow">// Enterprise Elite · vCISO Portal</p>
           <h2>Virtual CISO Dashboard</h2>
-          <p className="vp__lead">Personalised security guidance from Gabriel Aloho · Gue Cyber</p>
+          <p className="vp__lead">Personalised security guidance from the Gue Cyber vCISO team</p>
         </div>
         <div className="vp__vciso-tag">
-          <div className="vp__vciso-avatar">GA</div>
+          <div className="vp__vciso-avatar">GC</div>
           <div>
-            <p className="vp__vciso-name">Gabriel Aloho</p>
-            <p className="vp__vciso-role">vCISO · Gue Cyber · MSc InfoSec</p>
+            <p className="vp__vciso-name">Gue Cyber vCISO Team</p>
+            <p className="vp__vciso-role">Security advisory · Gue Cyber</p>
           </div>
           <span className="vp__live-badge">LIVE</span>
         </div>

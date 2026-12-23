@@ -1497,7 +1497,7 @@ export default function Dashboard({
                 <div className="cg-tl-modal-dot cg-tl-modal-dot--blue" />
                 <div className="cg-tl-modal-content">
                   <span className="cg-tl-modal-time">Oct 15th 2024 10:42:11</span>
-                  <strong>Assigned to Lead Security Consultant (Gabriel Aloho)</strong>
+                  <strong>Assigned to Security Advisory Team</strong>
                   <p>Remediation playbook /01 initiated. NIS2 Art. 21 incident review generated.</p>
                 </div>
               </div>

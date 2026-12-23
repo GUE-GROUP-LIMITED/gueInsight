@@ -93,8 +93,8 @@ export default function DashboardShell({ defaultTab = 'threat' }) {
     setAlertsTableActive((prev) => !prev);
   };
 
-  const userName = user?.first_name ? `${user.first_name} ${user.last_name || ''}`.trim() : 'Gabriel Aloho';
-  const userInitials = user?.first_name ? `${user.first_name[0]}${user.last_name ? user.last_name[0] : ''}` : 'GA';
+  const userName = user?.first_name ? `${user.first_name} ${user.last_name || ''}`.trim() : 'Security Officer';
+  const userInitials = user?.first_name ? `${user.first_name[0]}${user.last_name ? user.last_name[0] : ''}` : 'SO';
 
   return (
     <div className="cg-cockpit-shell">

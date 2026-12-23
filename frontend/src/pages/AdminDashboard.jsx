@@ -149,7 +149,7 @@ const AdminDashboard = () => {
     title: '',
     note: '',
     action_items: '',
-    author_name: 'Gabriel Aloho',
+    author_name: 'Gue Cyber vCISO Team',
   });
   const [vcisoSaving, setVcisoSaving] = useState(false);
   const [vcisoError, setVcisoError] = useState('');
@@ -170,7 +170,7 @@ const AdminDashboard = () => {
     title: '',
     note: '',
     action_items: '',
-    author_name: 'Gabriel Aloho',
+    author_name: 'Gue Cyber vCISO Team',
   });
 
   useEffect(() => {
@@ -332,7 +332,7 @@ const AdminDashboard = () => {
       title: vcisoForm.title.trim(),
       note: vcisoForm.note.trim(),
       action_items: actionItems,
-      author_name: vcisoForm.author_name.trim() || 'Gabriel Aloho',
+      author_name: vcisoForm.author_name.trim() || 'Gue Cyber vCISO Team',
     };
 
     if (vcisoForm.target_user_id === 'all') {
@@ -369,7 +369,7 @@ const AdminDashboard = () => {
       title: update.title || '',
       note: update.note || '',
       action_items: Array.isArray(update.action_items) ? update.action_items.join('\n') : '',
-      author_name: update.author_name || 'Gabriel Aloho',
+      author_name: update.author_name || 'Gue Cyber vCISO Team',
     });
     setVcisoError('');
     setVcisoMessage('');
@@ -377,7 +377,7 @@ const AdminDashboard = () => {
 
   const cancelEditingUpdate = () => {
     setEditingUpdateId(null);
-    setVcisoEditForm({ title: '', note: '', action_items: '', author_name: 'Gabriel Aloho' });
+    setVcisoEditForm({ title: '', note: '', action_items: '', author_name: 'Gue Cyber vCISO Team' });
   };
 
   const handleVcisoEditInput = (event) => {
@@ -403,7 +403,7 @@ const AdminDashboard = () => {
         title: vcisoEditForm.title.trim(),
         note: vcisoEditForm.note.trim(),
         action_items: actionItems,
-        author_name: vcisoEditForm.author_name.trim() || 'Gabriel Aloho',
+        author_name: vcisoEditForm.author_name.trim() || 'Gue Cyber vCISO Team',
       });
       setVcisoMessage('vCISO update saved.');
       setEditingUpdateId(null);
@@ -915,7 +915,7 @@ const AdminDashboard = () => {
                               ))}
                             </ul>
                           ) : null}
-                          <p className="admin-shell__vciso-meta">Author: {update.author_name || 'Gabriel Aloho'}</p>
+                          <p className="admin-shell__vciso-meta">Author: {update.author_name || 'Gue Cyber vCISO Team'}</p>
                           <div className="admin-shell__vciso-actions">
                             <button
                               type="button"

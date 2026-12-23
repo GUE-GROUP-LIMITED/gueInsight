@@ -510,7 +510,7 @@ class VcisoUpdate(db.Model):
     title = Column(String(255), nullable=False)
     note = Column(String(3000), nullable=False)
     action_items = Column(String(3000), nullable=True)
-    author_name = Column(String(120), nullable=False, default='Gabriel Aloho')
+    author_name = Column(String(120), nullable=False, default='Gue Cyber vCISO Team')
     created_by_admin_id = Column(Integer, ForeignKey('user.id'), nullable=True)
     created_at = Column(DateTime, default=_utc_now)
     updated_at = Column(DateTime, default=_utc_now, onupdate=_utc_now)

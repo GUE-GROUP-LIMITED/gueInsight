@@ -114,7 +114,7 @@ const STEPS = [
 
 const FAQS = [
   { q: 'Do I need to give a payment card to try it?', a: 'Yes — paid plans require a payment method at trial sign-up. The card is validated but you will not be charged until the 14-day trial ends, unless you keep the subscription.' },
-  { q: 'What is the vCISO Portal?', a: 'Enterprise Elite subscribers get a dedicated section on their dashboard where Gabriel Aloho (Gue Cyber founder) or an assigned vCISO posts security recommendations, action items, and advisory notes directly to your account.' },
+  { q: 'What is the vCISO Portal?', a: 'Enterprise Elite subscribers get a dedicated section on their dashboard where the Gue Cyber vCISO team posts security recommendations, action items, and advisory notes directly to your account.' },
   { q: 'Is my data stored in the EU?', a: 'Yes. All data is processed and stored in the EU. Enterprise Elite adds an EU-only data residency guarantee with contractual commitments.' },
   { q: 'Will you delete our data if requested?', a: 'Yes. Compliance Pro and above include GDPR export and deletion features for data-subject requests, with full audit logging.' },
   { q: 'Is GueInsight NIS2 compliant?', a: 'Enterprise Risk and Elite tiers include NIS2 incident reporting, gap analysis, evidence packs and audit logging designed to support NIS2 compliance workflows for Belgian and EU organisations.' },
@@ -143,8 +143,8 @@ const FALLBACK_HERO_STATE = {
     { id: 'fallback-4', title: 'Firewall rules - all checks passed', severity: 'OK' },
   ],
   vcisoNote: {
-    authorName: 'Gabriel Aloho',
-    note: "Patch CVE-2025-4421 this week. I've added a full remediation checklist under the Compliance tab.",
+    authorName: 'Gue Cyber vCISO Team',
+    note: 'Monitor high-confidence indicators and keep remediation actions current in the Compliance workspace.',
   },
 };
 
@@ -701,22 +701,6 @@ export default function Landing() {
             start: 'top 88%',
             end: 'top 45%',
             scrub: 1.25,
-          },
-        }
-      );
-
-      // vCISO live badge subtle pulse on scrub
-      gsap.fromTo(
-        '.lp__vciso-live',
-        { scale: 0.85 },
-        {
-          scale: 1.08,
-          ease: 'sine.out',
-          scrollTrigger: {
-            trigger: '.lp__vciso-section',
-            start: 'top 85%',
-            end: 'center 45%',
-            scrub: 1.2,
           },
         }
       );
@@ -1416,7 +1400,7 @@ export default function Landing() {
           <div className="lp__vciso-left">
             <p className="lp__eyebrow" style={{ display: 'inline-flex', gap: 8, alignItems: 'center', background: 'rgba(232,73,10,0.08)', color: 'var(--orange)', borderRadius: '100px', padding: '5px 14px', fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', marginBottom: 16 }}>// Enterprise Elite exclusive</p>
             <h2>Your Virtual CISO.<br />Right Inside Your Dashboard.</h2>
-            <p>Most cybersecurity tools give you data. GueInsight Enterprise Elite gives you an <strong>expert</strong>. Gabriel Aloho — founder of Gue Cyber, MSc in Information Security &amp; Digital Forensics — posts personalised security recommendations, action items, and advisory notes directly to your dashboard.</p>
+            <p>Most cybersecurity tools give you data. GueInsight Enterprise Elite gives you access to the <strong>Gue Cyber vCISO team</strong>, providing personalised security recommendations, action items, and advisory notes directly to your dashboard.</p>
             <ul className="lp__vciso-list">
               <li>Personalised security recommendations</li>
               <li>Action items with priority and deadlines</li>
@@ -1432,23 +1416,22 @@ export default function Landing() {
           <div className="lp__vciso-right">
             <div className="lp__vciso-card">
               <div className="lp__vciso-card-head">
-                <div className="lp__vciso-avatar">GA</div>
+                <div className="lp__vciso-avatar">GC</div>
                 <div>
-                  <p className="lp__vciso-name">Gabriel Aloho</p>
-                  <p className="lp__vciso-role">vCISO · Gue Cyber · MSc InfoSec</p>
+                  <p className="lp__vciso-name">Gue Cyber vCISO Team</p>
+                  <p className="lp__vciso-role">Security advisory · Gue Cyber</p>
                 </div>
-                <span className="lp__vciso-live">LIVE</span>
+                <span className="lp__vciso-example">EXAMPLE</span>
               </div>
               <div className="lp__vciso-note">
-                <p className="lp__vciso-note-label">Action Required</p>
-                <p className="lp__vciso-note-title">Patch CVE-2025-4421 — Critical</p>
-                <p className="lp__vciso-note-body">This vulnerability affects your current .NET runtime. I've added a full remediation checklist. Patch before Friday to stay within your NIS2 72-hour window.</p>
-                <div className="lp__vciso-note-meta">Due: Friday · Priority: Critical</div>
+                <p className="lp__vciso-note-label">Example Recommendation</p>
+                <p className="lp__vciso-note-title">Review your patch management process</p>
+                <p className="lp__vciso-note-body">Prioritise security updates based on risk and track remediation through to completion.</p>
               </div>
               <div className="lp__vciso-note" style={{ opacity: 0.7 }}>
-                <p className="lp__vciso-note-label">Compliance Update</p>
-                <p className="lp__vciso-note-title">NIS2 Article 21 — Monthly Check</p>
-                <p className="lp__vciso-note-body">Your incident response plan needs one update — see Compliance tab for the specific gap I've flagged this month.</p>
+                <p className="lp__vciso-note-label">Example Compliance Review</p>
+                <p className="lp__vciso-note-title">Review incident response procedures</p>
+                <p className="lp__vciso-note-body">Keep your incident response plan current and document regular reviews.</p>
               </div>
             </div>
           </div>

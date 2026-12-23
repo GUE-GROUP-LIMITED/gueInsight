@@ -814,7 +814,7 @@ def register_enterprise_routes(users_bp):
                         'Enable conditional access for admin scopes',
                         'Audit MFA coverage for all privileged users',
                     ],
-                    'author_name': 'Gabriel Aloho',
+                    'author_name': 'Gue Cyber vCISO Team',
                     'created_at': datetime.utcnow().isoformat(),
                 },
                 {
@@ -824,7 +824,7 @@ def register_enterprise_routes(users_bp):
                         'Set 72-hour SLA for critical vulnerabilities',
                         'Track weekly patch aging trend by business unit',
                     ],
-                    'author_name': 'Gabriel Aloho',
+                    'author_name': 'Gue Cyber vCISO Team',
                     'created_at': datetime.utcnow().isoformat(),
                 },
             ]

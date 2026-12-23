@@ -1104,7 +1104,7 @@ def admin_post_vciso_update():
         title=title,
         note=note,
         action_items=action_items_text,
-        author_name=(payload.get('author_name') or 'Gabriel Aloho').strip() or 'Gabriel Aloho',
+        author_name=(payload.get('author_name') or 'Gue Cyber vCISO Team').strip() or 'Gue Cyber vCISO Team',
         created_by_admin_id=current_user.id,
         is_active=True,
     )
@@ -1224,7 +1224,7 @@ def admin_update_vciso_update(update_id):
         updates_made = True
 
     if 'author_name' in payload:
-        update.author_name = str(payload.get('author_name') or '').strip() or 'Gabriel Aloho'
+        update.author_name = str(payload.get('author_name') or '').strip() or 'Gue Cyber vCISO Team'
         updates_made = True
 
     if 'action_items' in payload:

@@ -820,6 +820,19 @@ def test_dashboard_vciso_returns_global_and_targeted_updates(client):
     assert 'Other client update' not in titles
 
 
+def test_dashboard_vciso_sample_updates_use_team_attribution(client):
+    enterprise_user = _create_user(email='vciso-sample@example.com')
+    _set_subscription(enterprise_user.id, plan='enterprise_risk')
+    _login(client, email='vciso-sample@example.com')
+
+    response = client.get('/auth/dashboard/vciso')
+
+    assert response.status_code == 200
+    updates = response.get_json()['updates']
+    assert updates
+    assert all(update['author_name'] == 'Gue Cyber vCISO Team' for update in updates)
+
+
 def test_admin_can_post_vciso_update_for_enterprise_user(client):
     _create_user(email='vciso-admin@example.com', role=UserRole.ADMIN)
     enterprise_user = _create_user(email='vciso-target@example.com')
@@ -840,6 +853,7 @@ def test_admin_can_post_vciso_update_for_enterprise_user(client):
     assert response.status_code == 201
     payload = response.get_json()
     assert payload['update']['title'] == 'Priority recommendation'
+    assert payload['update']['author_name'] == 'Gue Cyber vCISO Team'
     created = VcisoUpdate.query.filter_by(user_id=enterprise_user.id, title='Priority recommendation').first()
     assert created is not None
 
@@ -1001,6 +1015,11 @@ def test_admin_can_edit_and_deactivate_vciso_update(client):
     edited_payload = edit_response.get_json()['update']
     assert edited_payload['title'] == 'Updated title'
     assert 'Step two' in edited_payload['action_items']
+    assert edited_payload['author_name'] == 'Gabriel Aloho'
+
+    reset_author = client.patch(f'/api/admin/vciso/{update.id}', json={'author_name': '  '})
+    assert reset_author.status_code == 200
+    assert reset_author.get_json()['update']['author_name'] == 'Gue Cyber vCISO Team'
 
     deactivate_response = client.patch(
         f'/api/admin/vciso/{update.id}',
