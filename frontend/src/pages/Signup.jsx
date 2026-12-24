@@ -60,7 +60,7 @@ const Signup = () => {
   const [primaryUseCase, setPrimaryUseCase] = useState(useCaseOptions[0].value);
 
   // Step 3: Location & Compliance
-  const [countryOfResidence, setCountryOfResidence] = useState('Belgium');
+  const [countryOfResidence, setCountryOfResidence] = useState('');
   const [city, setCity] = useState('');
   const [address, setAddress] = useState('');
   const [postalCode, setPostalCode] = useState('');
@@ -203,7 +203,7 @@ const Signup = () => {
             Find your<br />security <em>home.</em>
           </h1>
           <p className="auth-split__left-sub">
-            Join Belgian and European organisations using GueInsight to stay secure, compliant, and audit-ready.
+            Join organisations worldwide using GueInsight to strengthen security and support compliance.
           </p>
 
           {/* Feature list */}
@@ -571,7 +571,7 @@ const Signup = () => {
                         Step 3 of 3
                       </div>
                       <h2>Location &amp; Compliance</h2>
-                      <p>Configure EU residency, NIS2 regulatory boundaries, and agree to service terms.</p>
+                      <p>Provide your location and agree to the service terms.</p>
                     </div>
 
                     <div className="auth-split__form">
@@ -584,7 +584,7 @@ const Signup = () => {
                           <input
                             id="signup-country"
                             type="text"
-                            placeholder={t('signup.placeholder_country') || 'e.g. Belgium'}
+                            placeholder={t('signup.placeholder_country') || 'Enter your country'}
                             value={countryOfResidence}
                             onChange={(e) => setCountryOfResidence(e.target.value)}
                             className="auth-split__input"

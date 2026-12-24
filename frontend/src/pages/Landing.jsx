@@ -20,7 +20,7 @@ if (typeof window !== 'undefined') {
 
 const FEATURES = [
   { icon: <IconShieldCheck size={22} />, title: 'vCISO Portal', desc: 'Your assigned virtual CISO posts recommendations, action items and security notes directly to your dashboard — included in Enterprise plans.' },
-  { icon: <IconClipboard size={22} />, title: 'NIS2 Compliance', desc: 'Built-in NIS2 checklist, gap analysis, incident reporting with PDF export, and audit-ready evidence packs for Belgian regulators.' },
+  { icon: <IconClipboard size={22} />, title: 'NIS2 Compliance', desc: 'Built-in NIS2 checklist, gap analysis, incident reporting with PDF export, and audit-ready evidence packs for applicable EU requirements.' },
   { icon: <IconSearch size={22} />, title: 'AI-Assisted Threat Intelligence', desc: 'Upload files, paste indicators or connect M365 / Google Workspace — automated IoC extraction, scoring, enrichment and faster triage in seconds.' },
   { icon: <IconDatabase size={22} />, title: 'GDPR Tooling', desc: 'Data export, deletion requests, audit logging (90 days → unlimited) and data-subject request workflows built into every paid tier.' },
   { icon: <IconLink size={22} />, title: 'Cloud Connectors', desc: 'Microsoft 365 and Google Workspace integrations for user, device and policy discovery — spot GDPR and NIS2 gaps across your tenant.' },
@@ -117,12 +117,12 @@ const FAQS = [
   { q: 'What is the vCISO Portal?', a: 'Enterprise Elite subscribers get a dedicated section on their dashboard where the Gue Cyber vCISO team posts security recommendations, action items, and advisory notes directly to your account.' },
   { q: 'Is my data stored in the EU?', a: 'Yes. All data is processed and stored in the EU. Enterprise Elite adds an EU-only data residency guarantee with contractual commitments.' },
   { q: 'Will you delete our data if requested?', a: 'Yes. Compliance Pro and above include GDPR export and deletion features for data-subject requests, with full audit logging.' },
-  { q: 'Is GueInsight NIS2 compliant?', a: 'Enterprise Risk and Elite tiers include NIS2 incident reporting, gap analysis, evidence packs and audit logging designed to support NIS2 compliance workflows for Belgian and EU organisations.' },
+  { q: 'Is GueInsight NIS2 compliant?', a: 'Enterprise Risk and Elite tiers include NIS2 incident reporting, gap analysis, evidence packs and audit logging designed to support organisations subject to applicable EU requirements.' },
 ];
 
 const CAPABILITIES = [
   { title: 'Analyze threats fast', desc: 'Upload files, paste indicators, or scan URLs to extract IoCs, score risk, and enrich findings in seconds.' },
-  { title: 'Stay GDPR and NIS2 ready', desc: 'Use built-in export, deletion, incident reporting, and audit evidence workflows designed for Belgian and EU teams.' },
+  { title: 'Stay GDPR and NIS2 ready', desc: 'Use built-in export, deletion, incident reporting, and audit evidence workflows to support applicable EU compliance requirements.' },
   { title: 'Connect your cloud stack', desc: 'Link Microsoft 365 or Google Workspace to discover users, devices, policies, and compliance gaps across the tenant.' },
   { title: 'Get vCISO guidance', desc: 'Enterprise Elite adds expert recommendations, action items, and monthly advisory notes directly in the dashboard.' },
   { title: 'Use AI for triage and next steps', desc: 'Summarize security events, cluster related alerts, and turn signals into practical remediation guidance faster.' },
@@ -1116,7 +1116,7 @@ export default function Landing() {
 
       {/* UTILITY BAR */}
       <div className="lp__utility">
-        <span>🇧🇪 A <a href="https://www.guecyber.com" target="_blank" rel="noreferrer">Gue Cyber</a> product · Registered Belgian Enterprise</span>
+        <span>A <a href="https://www.guecyber.com" target="_blank" rel="noreferrer">Gue Cyber</a> product · Registered in Ireland · Serving clients worldwide</span>
         <Link to="/support">Need urgent support?</Link>
       </div>
 
@@ -1162,7 +1162,7 @@ export default function Landing() {
 
           {/* Lead paragraph */}
           <p className="lp__lead">
-            GueInsight gives Belgian and European organisations real-time threat intelligence, AI-assisted triage, NIS2 &amp; GDPR compliance tools, and — on Enterprise Elite — a <strong>virtual CISO portal</strong> where Gue Cyber experts post recommendations directly to your dashboard.
+            GueInsight gives organisations worldwide real-time threat intelligence, AI-assisted triage, tools supporting applicable NIS2 &amp; GDPR requirements, and — on Enterprise Elite — a <strong>virtual CISO portal</strong> where Gue Cyber experts post recommendations directly to your dashboard.
           </p>
 
           {/* Capability summary pills */}
@@ -1296,8 +1296,8 @@ export default function Landing() {
       {/* ══════════ NIS2 BANNER ══════════ */}
       <div className="lp__nis2-banner">
         <div>
-          <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><IconAlertTriangle size={16} color="#DC2626" /> NIS2 is now enforced in Belgium.</strong>{' '}
-          Organisations in critical sectors face fines up to <strong>€10 million</strong> for non-compliance. GueInsight's Enterprise Risk and Elite tiers include full NIS2 incident reporting, gap analysis, and audit evidence.
+          <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><IconAlertTriangle size={16} color="#DC2626" /> NIS2 affects qualifying organisations across the EU.</strong>{' '}
+          Requirements and penalties depend on applicable national rules. GueInsight's Enterprise Risk and Elite tiers include NIS2 incident reporting, gap analysis, and audit evidence.
         </div>
         <Link to="/subscription" className="lp__btn lp__btn--nis2">See NIS2 Plans <IconArrowRight size={14} /></Link>
       </div>

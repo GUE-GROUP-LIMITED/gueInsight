@@ -18,8 +18,12 @@ const Footer = () => (
           />
           <div className="app-footer__brand-name">Gue<span>Insight</span></div>
         </div>
-        <div className="app-footer__brand-sub">Subscription-based threat intelligence platform · by Gue Cyber · Belgium</div>
-        <div className="app-footer__legal">Enterprise no: 1037.163.392 · Doorniksesteenweg 3B bus 101, 8580 Avelgem, Belgium</div>
+        <div className="app-footer__brand-sub">Subscription-based threat intelligence platform · by Gue Cyber · Worldwide</div>
+        <div className="app-footer__legal">
+          GUE CYBER LIMITED · Registered in Ireland · Company No. IE829375<br />
+          Company address: 1 McElwain Terrace, Newbridge, Co. Kildare, W12 C434, Ireland<br />
+          Belgian contact: Doorniksesteenweg 3 bus B101, 8580 Avelgem, Belgium
+        </div>
       </div>
 
       {/* Product links */}
@@ -42,7 +46,7 @@ const Footer = () => (
           <li><a href="https://www.guecyber.com" target="_blank" rel="noopener noreferrer">guecyber.com</a></li>
           <li><a href="https://www.guecyber.com/#services" target="_blank" rel="noopener noreferrer">vCISO Services</a></li>
           <li><a href="https://www.guecyber.com/#nis2" target="_blank" rel="noopener noreferrer">NIS2 Compliance</a></li>
-          <li><a href="https://www.gabrielaloho.com" target="_blank" rel="noopener noreferrer">gabrielaloho.com</a></li>
+          <li><a href="https://www.guecyber.com/about" target="_blank" rel="noopener noreferrer">About Gue Cyber</a></li>
         </ul>
       </div>
 
@@ -59,11 +63,11 @@ const Footer = () => (
 
     {/* Bottom bar */}
     <div className="app-footer__bottom">
-      <span>© 2026 GueInsight · A Gue Cyber product · Avelgem, Belgium</span>
+      <span>© 2026 GueInsight · A Gue Cyber product · Registered in Ireland</span>
       <span className="app-footer__made">
         <a href="https://www.guecyber.com" target="_blank" rel="noopener noreferrer">guecyber.com</a>
         {' · '}
-        Made in Belgium
+        Serving clients worldwide
       </span>
     </div>
   </footer>

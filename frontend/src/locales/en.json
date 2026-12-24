@@ -184,7 +184,7 @@
     "placeholder_last": "Doe",
     "placeholder_company": "Acme Security",
     "placeholder_job": "Security Analyst",
-    "placeholder_country": "Belgium",
+    "placeholder_country": "Enter your country",
     "placeholder_address": "Street and house number",
     "placeholder_city": "Brussels",
     "placeholder_postal_code": "1000",
@@ -722,7 +722,7 @@
     "verified_message": "Email verified successfully! You can now log in."
   },
   "signup": {
-    "intro": "Join Belgian and European organisations using GueInsight to stay secure and compliant.",
+    "intro": "Join organisations worldwide using GueInsight to strengthen security and support compliance.",
     "step_personal": "Personal Details",
     "step_company": "Company Details",
     "step_location": "Location & Terms",
@@ -741,7 +741,7 @@
     "placeholder_company": "e.g. Acme BV",
     "placeholder_job": "e.g. CISO or IT Director",
     "country_of_residence": "Country of residence",
-    "placeholder_country": "e.g. Belgium",
+    "placeholder_country": "Enter your country",
     "city": "City",
     "placeholder_city": "e.g. Brussels",
     "address": "Office or street address",
