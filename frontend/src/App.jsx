@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -38,18 +38,22 @@ const ScrollToTop = () => {
   return null;
 };
 
-const AppShell = () => {
+const NavbarLayout = () => (
+  <>
+    <Navbar />
+    <Outlet />
+  </>
+);
+
+export const AppShell = () => {
   const location = useLocation();
-  const publicHeaderRoutes = ['/', '/login', '/signup', '/reset-password', '/docs', '/subscription', '/activate-admin', '/privacy', '/terms', '/status', '/resources', '/profile', '/billing'];
   const isDashboardRoute = location.pathname.startsWith('/dashboard') || location.pathname.startsWith('/threatintel');
-  const showNavbar = !publicHeaderRoutes.includes(location.pathname) && !location.pathname.startsWith('/admin') && !isDashboardRoute;
   const noFooterRoutes = ['/login', '/signup', '/reset-password', '/activate-admin', '/profile', '/billing'];
   const showFooter = !noFooterRoutes.includes(location.pathname) && !location.pathname.startsWith('/admin') && !isDashboardRoute;
 
   return (
     <>
       <ScrollToTop />
-      {showNavbar && <Navbar />}
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Login />} />
@@ -62,10 +66,13 @@ const AppShell = () => {
         <Route path="/threatintel/workspace" element={<ProtectedRoute userOnly={true}><Navigate to="/threatintel" replace /></ProtectedRoute>} />
         <Route path="/dashboard/compliance" element={<ProtectedRoute userOnly={true}><DashboardShell defaultTab="compliance" /></ProtectedRoute>} />
         <Route path="/dashboard/vciso" element={<ProtectedRoute userOnly={true}><DashboardShell defaultTab="vciso" /></ProtectedRoute>} />
-        <Route path="/upload" element={<ProtectedRoute userOnly={true}><Navigate to="/threatintel?mode=file" replace /></ProtectedRoute>} />
         <Route path="/dashboard/upload" element={<ProtectedRoute userOnly={true}><Navigate to="/threatintel?mode=file" replace /></ProtectedRoute>} />
-        <Route path="/analysis/:analysisId" element={<ProtectedRoute userOnly={true}><AnalysisResults /></ProtectedRoute>} />
-        <Route path="/support" element={<ProtectedRoute userOnly={true}><Support /></ProtectedRoute>} />
+        <Route element={<NavbarLayout />}>
+          <Route path="/upload" element={<ProtectedRoute userOnly={true}><Navigate to="/threatintel?mode=file" replace /></ProtectedRoute>} />
+          <Route path="/analysis/:analysisId" element={<ProtectedRoute userOnly={true}><AnalysisResults /></ProtectedRoute>} />
+          <Route path="/support" element={<ProtectedRoute userOnly={true}><Support /></ProtectedRoute>} />
+          <Route path="/payment" element={<ProtectedRoute><Payment /></ProtectedRoute>} />
+        </Route>
         <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
         <Route path="/billing" element={<ProtectedRoute><Billing /></ProtectedRoute>} />
         <Route path="/subscription" element={<Subscription />} />
@@ -74,7 +81,6 @@ const AppShell = () => {
         <Route path="/status" element={<Status />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />
-        <Route path="/payment" element={<ProtectedRoute><Payment /></ProtectedRoute>} />
         <Route path="/admin" element={<ProtectedRoute adminOnly={true}><AdminDashboard /></ProtectedRoute>} />
         <Route path="/admin/compliance" element={<ProtectedRoute adminOnly={true}><AdminCompliance /></ProtectedRoute>} />
         <Route path="/admin/support" element={<ProtectedRoute adminOnly={true}><AdminSupport /></ProtectedRoute>} />
